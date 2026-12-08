@@ -6,3 +6,8 @@ build/
 
 logs/
 *.log
+/src/generated/prisma
+
+
+prisma_backup/
+*.bak

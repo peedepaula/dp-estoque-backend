@@ -1,0 +1,19 @@
+model Produto {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nome         String     @db.VarChar(255)
+  descricao    String     @default("Sem descrição.")
+  quantidade   Int        @default(0)
+  valorMinimo  Decimal    @default(0) @map("valor_minimo") @db.Decimal(10, 2)
+  valorMaximo  Decimal    @default(0) @map("valor_maximo") @db.Decimal(10, 2)
+  localizacao  String?
+  estado       TipoEstado
+  vendidos     Int        @default(0)
+  criadoEm     DateTime   @default(now()) @map("criado_em") @db.Timestamptz(6)
+  atualizadoEm DateTime   @default(now()) @updatedAt @map("atualizado_em") @db.Timestamptz(6)
+
+  fotos     Foto[]
+  videos    Video[]
+  registros Registro[]
+
+  @@map("produto")
+}

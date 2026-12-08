@@ -1,0 +1,14 @@
+enum TipoEstado {
+  novo
+  seminovo
+  usado
+
+  @@map("tipo_estado_enum")
+}
+
+enum TipoRegistro {
+  venda
+  compra
+
+  @@map("tipo_registro_enum")
+}
