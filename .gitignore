@@ -11,3 +11,7 @@ logs/
 
 prisma_backup/
 *.bak
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
